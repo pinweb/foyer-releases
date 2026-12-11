@@ -112,3 +112,7 @@ Foyer 会自动检查更新，也可以从应用菜单、菜单栏或「设置 �
 - `⌘ ,`：打开设置
 
 遇到问题或有想法，欢迎到 [GitHub Issues](https://github.com/pinweb/foyer-releases/issues) 告诉我们。反馈时可以附上 macOS 版本、Mac 芯片类型和错误提示，分享日志前请先去掉私人信息。
+
+## 致谢
+
+Foyer 使用 [MyGo](https://github.com/egoist/mygo) 开发。MyGo 是一套用 Go 编写桌面应用的 UI 工具包，支持原生界面与网页前端。感谢 MyGo 及其贡献者。

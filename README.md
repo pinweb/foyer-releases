@@ -112,3 +112,7 @@ Foyer checks for updates automatically and offers **Check for Updates…** in th
 - `⌘ ,`: Open Settings
 
 Have a question or an idea? Tell us in [GitHub Issues](https://github.com/pinweb/foyer-releases/issues). Include your macOS version, Mac chip type and any error messages. Remove private information before sharing logs.
+
+## Credits
+
+Foyer is built with [MyGo](https://github.com/egoist/mygo), a Go toolkit for desktop apps with native UI and web frontends. Thanks to MyGo and its contributors.
