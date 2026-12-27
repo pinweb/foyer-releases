@@ -24,7 +24,6 @@ Foyer free manages up to 3 services. A $6 one-time purchase unlocks unlimited se
 
 Open Settings → License to purchase and enter the key from your email. A key supports up to 3 Macs; deactivate an old device before switching. Each successful validation allows 30 days offline. Services beyond the free limit are preserved when license status changes.
 
-
 ## Download and install
 
 Foyer is available for macOS. Choose the DMG for your Mac:
@@ -34,7 +33,7 @@ Foyer is available for macOS. Choose the DMG for your Mac:
 
 Not sure which Mac you have? Open the Apple menu in the top-left corner and choose **About This Mac**.
 
-Visit the [download page](https://github.com/pinweb/foyer-releases/releases/latest), open the appropriate DMG and drag **Foyer** into **Applications**. Open it from there.
+Visit the [download page](https://github.com/pinweb/foyer-releases/releases/latest), open the appropriate DMG and drag **Foyer** into **Applications**. Open it from there. Foyer runs only from `/Applications/Foyer.app`.
 
 Releases are signed and notarized by Apple, so you can open Foyer directly after dragging it into **Applications**.
 
@@ -53,7 +52,9 @@ You do not need Go or any build tools to install Foyer. Your project's own tools
 
 Select a service in the sidebar to see its details and controls. Search by name or use the **Running** and **Attention** filters to find the service you need.
 
-Search logs by keyword, or enable **Errors only**. Click a line to copy it. Turn off **Follow latest** to read earlier output at your own pace.
+Search logs by keyword or enable **Errors only**. Foyer reads the log level on each line from both `stdout` and `stderr`. It labels errors `ERR`, warnings `WARN`, and all other service output `OUT`. Foyer’s own messages use `SYS`. If a failure has no recognized level, turn off **Errors only** to see it.
+
+Right-click a line to copy it. Turn off **Follow latest** to read earlier output at your own pace.
 
 If a port is already in use, Foyer shows which process is using it. Only stop that process if you no longer need it.
 
@@ -64,7 +65,6 @@ Open **Settings** using the gear at the bottom of the sidebar, the menu bar or w
 - Switch the interface between **English** and **简体中文**. The choice is saved and takes effect immediately.
 - Show or hide the Dock icon.
 - Open Foyer at login, optionally in the background.
-- Keep services running when you close the window, or quit and stop them.
 - Show the running count in the menu bar and choose whether logs follow new output.
 - Find or move your configuration, and manage backups.
 
@@ -82,7 +82,9 @@ Backups contain service settings, **not your project files**. Move those files s
 
 ### Do services keep running when I close the window?
 
-Yes, by default. Reopen Foyer from the menu bar at the top of your screen, or change this behavior in Settings. Choosing **Quit Foyer** stops all services managed by the app.
+Yes. The red close button and `⌘W` hide only the window. Reopen it from Foyer’s menu-bar icon, or from the Dock if the menu-bar icon is unavailable.
+
+**Quit Foyer** (`⌘Q`) now closes only the desktop app and leaves running services in place. To stop all managed services and shut down the background service before closing the app, choose **Stop All Services and Quit**. The two former close and quit settings have been removed.
 
 ### How do I reopen Foyer after hiding the Dock icon?
 
@@ -98,11 +100,11 @@ No. It removes the service from Foyer and stops it if it is running. Your projec
 
 ### Where are my settings and logs?
 
-Configurations and backups stay on your Mac, in `~/.config/foyer` by default. Open their folders from Settings. Logs are kept only while Foyer is running and cleared when it quits; copy any output you want to keep before exiting.
+Configurations and backups stay on your Mac, in `~/.config/foyer` by default. Open their folders from Settings. Live logs are kept in memory, up to 2,000 lines and 8 MiB of log text per service. **Quit Foyer** leaves them available; **Stop All Services and Quit** clears them. Copy any output you want to keep before stopping the background service.
 
 ### How do I update?
 
-Foyer checks for updates automatically and offers **Check for Updates…** in the app menu, menu bar and **Settings → About**. You can also download a new version from the [release page](https://github.com/pinweb/foyer-releases/releases/latest), quit Foyer and replace the older copy in Applications. Your service configuration is kept. You can export a backup first, too.
+Foyer checks for updates automatically and offers **Check for Updates…** in the app menu, menu bar and **Settings → About**. For a manual update, download a new version from the [release page](https://github.com/pinweb/foyer-releases/releases/latest), choose **Stop All Services and Quit**, then replace Foyer at the same path in Applications. The next CLI command starts the new daemon without opening the app. Your service configuration is kept. You can export a backup first, too.
 
 ## Handy shortcuts
 
