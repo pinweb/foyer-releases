@@ -52,7 +52,9 @@ You do not need Go or any build tools to install Foyer. Your project's own tools
 
 Select a service in the sidebar to see its details and controls. Search by name or use the **Running** and **Attention** filters to find the service you need.
 
-Search logs by keyword or enable **Errors only**. Foyer reads the log level on each line from both `stdout` and `stderr`. It labels errors `ERR`, warnings `WARN`, and all other service output `OUT`. Foyer’s own messages use `SYS`. If a failure has no recognized level, turn off **Errors only** to see it.
+Search logs by keyword or enable **Errors only**. Foyer checks structured levels, explicit prefixes, then recognized tool diagnostics on both `stdout` and `stderr`. Errors appear as `ERR`, warnings as `WARN`, and other output as `OUT`. Foyer messages use `SYS`. An abnormal exit also produces a filterable system record. In **Errors only**, use the arrow on a failure to show up to five final output lines from that run. Context keeps its original colors, without duplicate rows or extra errors. With an older daemon that lacks run IDs, turn off the filter for full output.
+
+New processes briefly show **Starting**. **Running** means the process is alive. A web service may still be waiting for its port. Foyer refreshes the login environment after wake, changes to common shell profiles, a stale runtime directory, or reopening the window with an expired cache. Changes apply to future launches. Manual service variables override `.env`, which overrides the login environment. If the shell reports a missing command and exits with code 127, Foyer refreshes the environment when the restart policy allows it. It retries that service once only if the command is executable on the service’s effective `PATH`.
 
 Right-click a line to copy it. Turn off **Follow latest** to read earlier output at your own pace.
 
